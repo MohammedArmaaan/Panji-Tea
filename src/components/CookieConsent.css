@@ -1,0 +1,301 @@
+/* ============================================
+   COOKIE & POLICY CONSENT BOX — PANJI TEA
+   ============================================ */
+
+.cc-box {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: min(440px, calc(100vw - 44px));
+  z-index: 9800;
+  background: rgba(9, 34, 21, 0.94);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(142, 224, 178, 0.24);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 22px 54px rgba(4, 18, 10, 0.44),
+    0 4px 16px rgba(0, 0, 0, 0.25);
+  font-family: 'Poppins', sans-serif;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.cc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.cc-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.cc-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.cc-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cc-desc {
+  font-size: 0.81rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 1.05rem;
+}
+
+.cc-inline-link {
+  color: #9ff0c2;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(159, 240, 194, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cc-inline-link:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* Preferences Accordion */
+.cc-prefs-wrap {
+  overflow: hidden;
+}
+
+.cc-prefs-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cc-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cc-pref-clickable {
+  cursor: pointer;
+}
+
+.cc-pref-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.cc-pref-info strong {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.cc-pref-info span {
+  font-size: 0.71rem;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.35;
+}
+
+.cc-always-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #9ff0c2;
+  background: rgba(87, 204, 138, 0.16);
+  border: 1px solid rgba(142, 224, 178, 0.28);
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Custom Accessible Toggle Switch */
+.cc-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.cc-switch-track {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cc-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.cc-switch-input:checked + .cc-switch-track {
+  background: #57cc8a;
+  border-color: #7ee2aa;
+}
+
+.cc-switch-input:checked + .cc-switch-track::after {
+  transform: translateX(17px);
+  background: #072214;
+}
+
+/* Action Buttons */
+.cc-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.58rem 1rem;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.cc-btn-primary {
+  background: #d9efe1;
+  border: 1px solid #d9efe1;
+  color: #082415;
+}
+
+.cc-btn-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cc-btn-outline {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.cc-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.52);
+  transform: translateY(-1px);
+}
+
+.cc-btn-text {
+  background: transparent;
+  border: none;
+  padding: 0.45rem 0.25rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  margin-left: auto;
+  transition: color 0.18s ease;
+}
+
+.cc-btn-text:hover {
+  color: #9ff0c2;
+}
+
+.cc-btn-ico {
+  font-size: 0.85rem;
+}
+
+/* Mobile Responsive Placement Above 6-Tab Bottom Bar */
+@media (max-width: 768px) {
+  .cc-box {
+    left: 10px;
+    right: 10px;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    padding: 1rem 1rem 0.95rem;
+    border-radius: 15px;
+    max-height: calc(100dvh - 155px);
+  }
+
+  .cc-title {
+    font-size: 1.05rem;
+  }
+
+  .cc-desc {
+    font-size: 0.77rem;
+    line-height: 1.52;
+    margin-bottom: 0.85rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .cc-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .cc-btn {
+    width: 100%;
+    padding: 0.56rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .cc-btn-text {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-left: 0;
+    padding-top: 0.35rem;
+    padding-bottom: 0.1rem;
+  }
+}

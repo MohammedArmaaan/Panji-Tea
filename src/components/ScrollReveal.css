@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Framer Motion One-Side Cross Scroll Reveal Container
+   ========================================================================== */
+
+.sr-observer {
+  position: relative;
+  width: 100%;
+}
+
+.sr-motion-inner {
+  width: 100%;
+  will-change: opacity, transform;
+}

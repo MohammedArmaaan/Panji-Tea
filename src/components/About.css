@@ -1,238 +1,214 @@
-/* === BASE STYLES (Desktop - No Change here) === */
-.about {
-  /* background: linear-gradient(135deg, #FFF8DC 0%, #F5F5DC 50%, #FFF8DC 100%); */
+/* ==========================================================================
+   Panji Tea - About Section (.pa-* Scoped)
+   ========================================================================== */
+
+.pa-about {
   position: relative;
   background-color: whitesmoke;
-  overflow: hidden; /* Prevent scrollbar if scaling issues occur */
+  padding: 84px 0 80px;
+  font-family: 'Poppins', sans-serif;
+  color: #16261d;
+  overflow: hidden;
+  scroll-margin-top: 84px;
 }
 
-.about-content {
+.page-container .pa-about {
+  padding: 36px 24px 48px;
+  border-radius: 20px;
+}
+
+.page-container .pa-container {
+  padding: 0;
+}
+
+.pa-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pa-heading-rule {
+  width: 52px;
+  height: 3px;
+  background-color: #016232;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   Our Story Split Layout
+   ========================================================================== */
+.pa-story-grid {
   display: grid;
-  /* Desktop layout force kiya (2 columns) */
-  grid-template-columns: 1fr 1fr; 
-  gap: 2rem; /* Gap thoda kam kiya taaki mobile me fit ho */
+  grid-template-columns: 1.12fr 1fr;
+  gap: 56px;
   align-items: center;
-  margin-bottom: 5rem;
 }
 
-.about-text h2 {
-  color: #016232;
-  margin-bottom: 2rem;
-  font-size: 2.5rem; /* Thoda adjust kiya taaki mobile me kate nahi */
-}
-
-.about-text p {
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
-  font-size: 1rem;
-  color: #555;
-}
-
-.about-stats {
-  display: grid;
-  /* Desktop layout force kiya (4 columns) */
-  grid-template-columns: repeat(4, 1fr); 
-  gap: 1rem;
-  margin-top: 3rem;
-  padding: 2rem 0;
-  border-top: 2px solid rgba(59, 164, 113, 0.677);
-  border-bottom: 2px solid rgba(59, 164, 113, 0.677);
-}
-
-.stat-item {
-  text-align: center;
-}
-
-.stat-number {
-  font-size: 1.8rem; /* Font thoda chota kiya taaki 4 ek line me aa sakein */
+.pa-story-copy h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.75rem;
   font-weight: 700;
-  color: #18a85d;
-  margin-bottom: 0.5rem;
-}
-
-.stat-label {
-  font-size: 0.7rem; /* Label size adjust */
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 500;
-}
-
-.about-image img {
-  width: 100%;
-  margin-top: 50px;
-  height: 65%; /* Height auto adjust hone de */
-  min-height: 300px;
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 20px 40px var(--shadow);
-}
-
-/* Values Section */
-.values-section h2 {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.values-grid {
-  display: grid;
-  /* IMPORTANT: Yaha 'auto-fit' hata kar 'repeat(4)' kiya taaki 4 card ek line me aayein */
-  grid-template-columns: repeat(4, 1fr); 
-  gap: 1rem;
-}
-
-.value-card {
-  background: white;
-  padding: 1rem; /* Padding kam ki taaki mobile me jagah mile */
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 10px 30px var(--shadow);
-  transition: transform 0.3s ease;
-  border: 1px solid rgba(139, 69, 19, 0.1);
-  /* Card ke andar content overflow na ho */
-  overflow: hidden; 
-}
-
-.value-card:hover {
-  transform: translateY(-5px);
-  border-color: #016232;
-}
-
-.value-icon {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-}
-
-.value-card h3 {
   color: #016232;
-  margin-bottom: 0.5rem;
-  font-size: 1rem; /* Heading size kam kiya */
+  line-height: 1.18;
+  margin: 0 0 24px;
 }
 
-.value-card p {
-  color: #666;
-  line-height: 1.4;
-  font-size: 0.8rem; /* Text size adjust */
+.pa-story-copy p {
+  font-size: 0.98rem;
+  line-height: 1.82;
+  color: #46554c;
+  margin: 0 0 18px;
 }
 
-@media (max-width: 768px) {
-  /* Container padding kam ki taaki content ke liye jagah bache */
-  .container {
-    padding: 0 10px;
+.pa-story-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.pa-story-media {
+  position: relative;
+}
+
+.pa-story-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #e6ece8;
+  height: 430px;
+  border: 1px solid rgba(1, 98, 50, 0.14);
+  box-shadow: 0 22px 48px rgba(1, 98, 50, 0.13);
+}
+
+.pa-story-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.pa-story-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Full-Width Milestones Bar
+   ========================================================================== */
+.pa-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: #ffffff;
+  border: 1px solid #e2e8e4;
+  border-radius: 18px;
+  padding: 28px 12px;
+  margin: 48px 0 0;
+  box-shadow: 0 10px 28px rgba(1, 98, 50, 0.06);
+}
+
+.pa-stat-item {
+  text-align: center;
+  padding: 8px 16px;
+  border-right: 1px solid #e8eeea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pa-stat-item:last-child {
+  border-right: none;
+}
+
+.pa-stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #016232;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.pa-stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5b6a61;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pa-story-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  /* === TOP SECTION (Text + Image) === */
-  .about-content {
-    display: grid;
-    /* 50-50 Split: Text aur Image barabar width lenge taaki Image badi dikhe */
-    grid-template-columns: 1fr 1fr; 
+  .pa-story-frame {
+    height: 360px;
+  }
+
+  .pa-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 22px 16px;
+  }
+
+  .pa-stat-item {
+    border-right: none;
+    border-bottom: 1px solid #edf2ef;
+    padding: 12px;
+  }
+
+  .pa-stat-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pa-about {
+    padding: 48px 0 48px;
+  }
+
+  .pa-container {
+    padding: 0 14px;
+  }
+
+  .pa-story-copy h2 {
+    font-size: 1.75rem;
+    margin-bottom: 14px;
+  }
+
+  .pa-story-copy p {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  .pa-story-frame {
+    height: 230px;
+    border-radius: 14px;
+  }
+
+  .pa-stats-bar {
+    margin-top: 28px;
+    padding: 16px 10px;
     gap: 10px;
-    align-items: stretch; /* Dono ki height barabar rakhne ki koshish */
-    margin-bottom: 2rem;
+    border-radius: 14px;
   }
 
-  /* Text Adjustment */
-  .about-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* Text vertically center */
-    width: 230px;
+  .pa-stat-item {
+    padding: 8px 6px;
   }
 
-  .about-text h2 {
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-    line-height: 1.2;
+  .pa-stat-number {
+    font-size: 1.45rem;
+    margin-bottom: 3px;
   }
 
-  .about-text p {
-    font-size: 0.7rem; /* Text chota taaki side me image fit aaye */
-    line-height: 1.3;
-    margin-bottom: 0.5rem;
-    color: #444;
-  }
-
-  /* Image Size Increased */
-  .about-image {
-    width: 100%;
-    height: 100%;
-    display: flex;
-  }
-
-  .about-image img {
-    width: 100%;
-    /* Height badha di taaki image clear aur badi dikhe */
-    min-height: 250px; 
-    object-fit: cover; /* Image stretch nahi hogi, crop hokar fit hogi */
-    border-radius: 12px;
-  }
-
-  /* === STATS SECTION (Numbers) === */
-  .about-stats {
-    display: grid;
-    /* 4 Columns Fixed */
-    grid-template-columns: repeat(4, 1fr); 
-    gap: 2px; /* Gap bilkul kam taaki alignment na bigde */
-    padding: 1rem 0;
-    margin-top: 1rem;
-    border-top: 1px solid rgba(139, 69, 19, 0.1);
-    border-bottom: 1px solid rgba(139, 69, 19, 0.1);
-  }
-
-  .stat-item {
-    padding: 0 2px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .stat-number {
-    font-size: 1.1rem; /* Number thoda bada */
-    margin-bottom: 0px;
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 8px !important; /* Label bahot chota taaki ek line me aaye */
-    line-height: 1.1;
-    margin-top: 2px;
-    white-space: nowrap; /* Text ko tutne se rokega (e.g. Happy Customers) */
-    overflow: hidden; /* Agar text screen se bahar jaye to chupa de */
-    text-overflow: ellipsis; /* ... dikhaye agar text kate */
-    width: 100%;
-  }
-
-  /* === VALUES SECTION (Bottom Icons) === */
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 Cards Fixed */
-    gap: 4px;
-  }
-
-  .value-card {
-    padding: 6px 2px;
-    border-radius: 8px;
-    min-height: 100px; /* Height fix ki taaki alignment same rahe */
-  }
-
-  .value-icon {
-    font-size: 1.2rem;
-    margin-bottom: 4px;
-  }
-
-  .value-card h3 {
-    font-size: 0.6rem;
-    margin-bottom: 2px;
-  }
-
-  .value-card p {
-    font-size: 0.45rem; /* Description micro text */
-    line-height: 1.2;
-    padding: 0 2px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .pa-stat-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
   }
 }

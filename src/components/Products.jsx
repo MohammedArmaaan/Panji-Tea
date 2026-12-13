@@ -1,402 +1,637 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-// Swiper Imports
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation, EffectFade } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/effect-fade';
+import {
+  FiShoppingBag,
+  FiHeart,
+  FiEye,
+  FiSearch,
+  FiX,
+  FiCheck,
+  FiArrowRight,
+  FiStar,
+  FiSliders
+} from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
+import ScrollReveal from './ScrollReveal';
+import { useCart } from '../context/cartContext';
+import {
+  CATEGORIES,
+  TEA_PRODUCTS,
+  formatPrice,
+  getDiscountPercent,
+  findActiveVariant,
+  buildWhatsAppOrderUrl
+} from '../data/products';
 import './Products.css';
+
+const FILTER_CATEGORIES = CATEGORIES.filter((cat) => cat !== 'All');
+
+const PACK_SIZE_OPTIONS = ['30g', '50g', '100g', '250g', '500g'];
 
 const Products = ({ isPage = false }) => {
   const navigate = useNavigate();
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [swiperInstance, setSwiperInstance] = useState(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const { wishlist, toggleWishlist, addToCart } = useCart();
 
-  // Check for mobile view
+  // Default each product to its second gram variant (e.g., 100g for loose leaf, 50g for matcha)
+  const [selectedSizes, setSelectedSizes] = useState(() => {
+    const initial = {};
+    TEA_PRODUCTS.forEach((product) => {
+      initial[product.id] = product.variants[1]?.size || product.variants[0].size;
+    });
+    return initial;
+  });
+
+  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedPackFilters, setSelectedPackFilters] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState('featured');
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [recentlyAddedKey, setRecentlyAddedKey] = useState(null);
+
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsFilterOpen(false);
+      }
     };
-
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Slider Navigation Functions
-  const handlePrev = () => {
-    if (swiperInstance) swiperInstance.slidePrev();
-  };
-
-  const handleNext = () => {
-    if (swiperInstance) swiperInstance.slideNext();
-  };
-
-  const products = [
-    {
-      id: 1,
-      name: 'Artisan Green Tea',
-      tag: 'Fresh & Vibrant',
-      description: 'Handpicked young leaves, gently steamed to preserve natural antioxidants',
-      longDescription: 'Our Artisan Green Tea Collection represents the pinnacle of tea craftsmanship. Each leaf is harvested during the first flush and carefully processed to retain maximum polyphenols and delicate flavor notes.',
-      packetTypes: ['Single Origin', 'Ceremonial Grade', 'Family Reserve'],
-      varieties: ['Jasmine Pearl', 'Sencha Supreme', 'Matcha Ceremonial', 'Dragon Well Imperial'],
-      image: 'https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      benefits: ['High in EGCG antioxidants', 'Natural mental clarity', 'Metabolic support', 'Radiant skin'],
-      origin: 'Uji, Japan | Darjeeling, India',
-      caffeine: 'Medium',
-      brewingTemp: '70-80°C',
-      price: '$15.99',
-      originalPrice: '$19.99',
-      rating: 4.8,
-      badge: 'Best Seller'
-    },
-    {
-      id: 2,
-      name: 'Royal Black Tea',
-      tag: 'Bold & Full-Bodied',
-      description: 'Fully-oxidized premium leaves with rich, malty undertones',
-      longDescription: 'Sourced from centuries-old estates, our Royal Black Tea undergoes meticulous oxidation to develop complex flavor profiles.',
-      packetTypes: ['Estate Selection', 'Breakfast Blend', 'Afternoon Reserve'],
-      varieties: ['Assam Gold', 'Darjeeling Second Flush', 'Ceylon OP1', 'Keemun Mao Feng'],
-      image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      benefits: ['Sustained energy', 'Heart health support', 'Rich in theaflavins', 'Digestive aid'],
-      origin: 'Assam, India | Yunnan, China',
-      caffeine: 'High',
-      brewingTemp: '95-100°C',
-      price: '$12.99',
-      originalPrice: '$15.99',
-      rating: 4.6,
-      badge: 'Popular'
-    },
-    {
-      id: 3,
-      name: 'Imperial Oolong',
-      tag: 'Complex & Floral',
-      description: 'Semi-oxidized masterpieces with evolving flavor profiles',
-      longDescription: 'Imperial Oolong represents the art of partial oxidation. Each leaf is hand-rolled and roasted to precise specifications.',
-      packetTypes: ['Single Mountain', 'Charcoal Roasted', 'Aged Vintage'],
-      varieties: ['Tie Guan Yin Iron Goddess', 'Da Hong Pao Big Red Robe', 'Oriental Beauty', 'Alishan High Mountain'],
-      image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      benefits: ['Weight management', 'Mental focus', 'Skin rejuvenation', 'Stress relief'],
-      origin: 'Fujian, China | Taiwan',
-      caffeine: 'Medium-Low',
-      brewingTemp: '85-95°C',
-      price: '$18.99',
-      originalPrice: '$22.99',
-      rating: 4.9,
-      badge: 'Premium'
-    },
-    {
-      id: 4,
-      name: 'Herbal Sanctuary',
-      tag: 'Wellness & Relaxation',
-      description: 'Caffeine-free botanical blends for holistic wellbeing',
-      longDescription: 'Our Herbal Sanctuary collection combines ancient wisdom with modern science. Each blend is formulated by herbalists to deliver targeted benefits.',
-      packetTypes: ['Wellness Ritual', 'Sleep Sanctuary', 'Detox Renewal'],
-      varieties: ['Chamomile Lavender Dream', 'Turmeric Ginger Vitality', 'Rooibos African Sunset', 'Peppermint Digestive'],
-      image: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-      benefits: ['Caffeine-free relaxation', 'Digestive harmony', 'Immune support', 'Natural sleep aid'],
-      origin: 'Global Organic Sources',
-      caffeine: 'None',
-      brewingTemp: '100°C',
-      price: '$14.99',
-      originalPrice: '$17.99',
-      rating: 4.7,
-      badge: 'Organic'
-    },
-    {
-      id: 5,
-      name: 'Signature Masala Chai',
-      tag: 'Master Blender\'s Collection',
-      description: 'Exclusive creations by our world-renowned tea sommelier',
-      longDescription: 'These limited-edition blends represent the pinnacle of our blender\'s art. Combining rare tea leaves with exotic botanicals.',
-      packetTypes: ['Limited Edition', 'Sommelier Selection', 'Seasonal Harvest'],
-      varieties: ['Masala Chai Royale', 'White Peach Oolong', 'Dark Chocolate Mint', 'Saffron Rose Delight'],
-      image: 'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-      benefits: ['Unique flavor profiles', 'Antioxidant rich', 'Mood enhancement', 'Conversation piece'],
-      origin: 'Proprietary Blends',
-      caffeine: 'Varies',
-      brewingTemp: '85-95°C',
-      price: '$16.99',
-      originalPrice: '$20.99',
-      rating: 4.8,
-      badge: 'Signature Blend'
-    },
-    {
-      id: 6,
-      name: 'Global Iced Tea',
-      tag: 'Refreshment Redefined',
-      description: 'Crafted specifically for perfect cold brewing',
-      longDescription: 'Our Global Iced Tea collection revolutionizes cold infusion. Specially processed leaves maintain clarity and flavor when brewed cold.',
-      packetTypes: ['Cold Brew Pyramid', 'Iced Tea Concentrate', 'Party Dispenser Pack'],
-      varieties: ['Japanese Sencha Cold Brew', 'Thai Iced Tea Blend', 'Berry Hibiscus Fusion', 'Mint Lime Detox'],
-      image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-      benefits: ['Instant refreshment', 'Low calorie', 'Hydration boost', 'Entertaining essential'],
-      origin: 'Multiple Origins',
-      caffeine: 'Low-Medium',
-      brewingTemp: 'Cold Brew',
-      price: '$13.99',
-      originalPrice: '$16.99',
-      rating: 4.5,
-      badge: 'Summer Special'
+  useEffect(() => {
+    if (isFilterOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
     }
-  ];
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isFilterOpen]);
 
-  const renderCard = (product) => (
-    <div className="product-card">
-      <div className="product-card-content">
-        <div className="product-image-section">
-          <img src={product.image} alt={product.name} loading="lazy" />
-          <div className="product-badge">{product.badge}</div>
-          <div className="product-overlay">
-            <button
-              className="btn-quick-view"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSelectedProduct(product);
-              }}
-            >
-              Quick View
-            </button>
-          </div>
-        </div>
-        <div className="product-details-section">
-          <div className="product-header">
-            <h3>{product.name}</h3>
-            <div className="product-rating">
-              <span style={{color: '#FFD700'}}>★</span> {product.rating}
-            </div>
-          </div>
+  const toggleSelection = (setter, value) => {
+    setter((prev) =>
+      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
+    );
+  };
 
-          <p className="product-description">{product.description}</p>
+  const toggleAllSelection = (setter, allValues, currentValues) => {
+    if (currentValues.length === allValues.length) {
+      setter([]);
+    } else {
+      setter([...allValues]);
+    }
+  };
 
-          <div className="product-meta-info">
-            <div className="meta-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              {product.caffeine}
-            </div>
-            <div className="meta-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              {product.origin.split('|')[0].trim()}
-            </div>
-          </div>
+  const clearAllFilters = () => {
+    setSelectedCategories([]);
+    setSelectedPackFilters([]);
+    setSearchQuery('');
+  };
 
-          <div className="product-price">
-            <span className="current-price">{product.price}</span>
-            <span className="original-price">{product.originalPrice}</span>
-          </div>
+  const handleSizeChange = (productId, size) => {
+    setSelectedSizes((prev) => ({ ...prev, [productId]: size }));
+  };
 
-          <div className="product-actions">
-            <button
-              className="btn btn-primary"
-              onClick={() => setSelectedProduct(product)}
-            >
-              View Details
-            </button>
-            <button className="btn-favorite">♥</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  const handleQuickAdd = (product, variant) => {
+    addToCart(product, variant, 1);
+    const key = `${product.id}-${variant.size}`;
+    setRecentlyAddedKey(key);
+    window.setTimeout(() => {
+      setRecentlyAddedKey((current) => (current === key ? null : current));
+    }, 1200);
+  };
+
+  const openProductDetail = (product, variant) => {
+    navigate(`/product/${product.id}?size=${encodeURIComponent(variant.size)}`);
+    window.scrollTo(0, 0);
+  };
+
+  const activeFilterCount =
+    selectedCategories.length +
+    selectedPackFilters.length +
+    (searchQuery.trim() ? 1 : 0);
+
+  const filteredProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    const matched = TEA_PRODUCTS.filter((product) => {
+      const matchesCategory =
+        selectedCategories.length === 0 || selectedCategories.includes(product.category);
+      const matchesPack =
+        selectedPackFilters.length === 0 ||
+        product.variants.some((v) => selectedPackFilters.includes(v.size));
+      const matchesQuery =
+        !query ||
+        product.name.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query) ||
+        product.origin.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query);
+
+      return matchesCategory && matchesPack && matchesQuery;
+    });
+
+    const sorted = [...matched];
+    if (sortBy === 'price-asc') {
+      sorted.sort(
+        (a, b) =>
+          findActiveVariant(a, selectedSizes).price -
+          findActiveVariant(b, selectedSizes).price
+      );
+    } else if (sortBy === 'price-desc') {
+      sorted.sort(
+        (a, b) =>
+          findActiveVariant(b, selectedSizes).price -
+          findActiveVariant(a, selectedSizes).price
+      );
+    } else if (sortBy === 'rating') {
+      sorted.sort((a, b) => b.rating - a.rating);
+    }
+
+    return sorted;
+  }, [
+    selectedCategories,
+    selectedPackFilters,
+    searchQuery,
+    sortBy,
+    selectedSizes
+  ]);
+
+  const visibleProducts = useMemo(() => {
+    if (!isPage && activeFilterCount === 0) {
+      return filteredProducts.slice(0, 6);
+    }
+    return filteredProducts;
+  }, [isPage, activeFilterCount, filteredProducts]);
 
   return (
     <section
       id="products"
-      className={`products ${isPage ? 'page-view' : 'home-view'}`}
-      aria-label="Premium Tea Products"
+      className={`pt-catalog ${isPage ? 'pt-catalog--page' : 'pt-catalog--home'}`}
+      aria-label="Panji Tea Collection and Products"
     >
-      {/* {!isPage && (
-        <>
-          <div className="bg-decoration leaf-1"></div>
-          <div className="bg-decoration leaf-2"></div>
-        </>
-      )} */}
-
-      <div className="container">
-        <div className="section-header">
-          <div className="header-content">
-            {!isPage && <span className="section-tag">Premium Collection</span>}
-            <h2>
-              {isPage ? (
-                <>Our Tea<span className="accent-text"> Products</span></>
-              ) : (
-                <>Featured <span className="accent-text">Products</span></>
-              )}
-            </h2>
+      <div className="pt-container">
+        {/* Section Header & Clean E-Commerce Filter Toolbar */}
+        <ScrollReveal distance={24}>
+          <div className="pt-header">
+            <div className="pt-header-copy">
+              <span className="pt-eyebrow">
+                {isPage ? 'Panji Tea Store' : 'Curated Tea Collection'}
+              </span>
+              <h2 className="pt-title">
+                {isPage ? (
+                  <>
+                    Explore Our <span className="pt-title-accent">Tea Collection</span>
+                  </>
+                ) : (
+                  <>
+                    Curated Teas &amp; <span className="pt-title-accent">Signature Blends</span>
+                  </>
+                )}
+              </h2>
+              <p className="pt-subtitle">
+                Single-origin loose leaf teas and master blends, freshly packed in multiple sizes for
+                every cup.
+              </p>
+            </div>
           </div>
-        </div>
 
-        {/* Main Content Area */}
-        {/* Main Content Area */}
-        <div className="products-content">
-          {/* CHANGE: Added isMobile check here */}
-          {(isPage || isMobile) ? (
-            // === GRID VIEW ===
-            <div className="all-products-grid">
-              {products.map((product) => (
-                <div key={product.id} className="product-card-wrapper">
-                  {renderCard(product)}
+          {/* Filter Trigger + Sort Bar (Products Page Only) */}
+          {isPage && (
+            <>
+              <div className="pt-toolbar">
+                <div className="pt-toolbar-left">
+                  <button
+                    type="button"
+                    className={`pt-filters-btn ${activeFilterCount > 0 ? 'has-active' : ''}`}
+                    onClick={() => setIsFilterOpen(true)}
+                  >
+                    <FiSliders />
+                    <span>FILTERS</span>
+                    {activeFilterCount > 0 && (
+                      <span className="pt-filters-badge">{activeFilterCount}</span>
+                    )}
+                  </button>
+
+                  {activeFilterCount > 0 && (
+                    <button
+                      type="button"
+                      className="pt-clear-inline"
+                      onClick={clearAllFilters}
+                    >
+                      Clear ({filteredProducts.length})
+                    </button>
+                  )}
                 </div>
-              ))}
+
+                <div className="pt-sort-wrap">
+                  <span className="pt-sort-label">SORT BY:</span>
+                  <select
+                    className="pt-sort-select"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    aria-label="Sort products"
+                  >
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Active Filter Pills Summary */}
+              {activeFilterCount > 0 && (
+                <div className="pt-active-chips">
+                  {selectedCategories.map((cat) => (
+                    <button
+                      key={`cat-${cat}`}
+                      type="button"
+                      className="pt-active-chip"
+                      onClick={() => toggleSelection(setSelectedCategories, cat)}
+                    >
+                      <span>{cat}</span>
+                      <FiX />
+                    </button>
+                  ))}
+                  {selectedPackFilters.map((pack) => (
+                    <button
+                      key={`pack-${pack}`}
+                      type="button"
+                      className="pt-active-chip"
+                      onClick={() => toggleSelection(setSelectedPackFilters, pack)}
+                    >
+                      <span>Size: {pack}</span>
+                      <FiX />
+                    </button>
+                  ))}
+                  {searchQuery.trim() && (
+                    <button
+                      type="button"
+                      className="pt-active-chip"
+                      onClick={() => setSearchQuery('')}
+                    >
+                      <span>&ldquo;{searchQuery.trim()}&rdquo;</span>
+                      <FiX />
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </ScrollReveal>
+
+        {/* Product Grid */}
+        <ScrollReveal delay={70} distance={28}>
+          {visibleProducts.length === 0 ? (
+            <div className="pt-empty-state">
+              <p>No teas match your current filters.</p>
+              <button
+                type="button"
+                className="pt-btn pt-btn-outline"
+                onClick={clearAllFilters}
+              >
+                Reset Filters
+              </button>
             </div>
           ) : (
-            // === SLIDER VIEW (Desktop Home Only) ===
-            <div className="products-slider-wrapper">
-               {/* ... Keep existing slider code ... */}
-               {/* Previous Button */}
-               <button className="nav-arrow prev-arrow" onClick={handlePrev} aria-label="Previous">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <path d="M15 18l-6-6 6-6"></path>
-                    </svg>
-                </button>
+            <div className="pt-grid">
+              {visibleProducts.map((product) => {
+                const activeVariant = findActiveVariant(product, selectedSizes);
+                const discount = getDiscountPercent(
+                  activeVariant.price,
+                  activeVariant.originalPrice
+                );
+                const isWishlisted = wishlist.includes(product.id);
+                const isJustAdded = recentlyAddedKey === `${product.id}-${activeVariant.size}`;
+                const whatsappUrl = buildWhatsAppOrderUrl(product, activeVariant, 1);
 
-                <Swiper
-                    modules={[Autoplay, Navigation, EffectFade]}
-                    spaceBetween={30}
-                    slidesPerView={1}
-                    centeredSlides={true}
-                    breakpoints={{
-                        768: { slidesPerView: 1, spaceBetween: 40 }
-                    }}
-                    loop={true}
-                    speed={800}
-                    autoplay={{ delay: 5000, disableOnInteraction: false }}
-                    onSwiper={setSwiperInstance}
-                    className="products-swiper"
-                >
-                    {products.map((product) => (
-                    <SwiperSlide key={product.id}>
-                        <div className="slide-inner">
-                        {renderCard(product)}
+                return (
+                  <article key={product.id} className="pt-card">
+                    <div
+                      className="pt-card-media"
+                      onClick={() => openProductDetail(product, activeVariant)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          openProductDetail(product, activeVariant);
+                        }
+                      }}
+                      aria-label={`View details for ${product.name}`}
+                    >
+                      <img src={product.image} alt={product.name} loading="lazy" />
+
+                      {discount > 0 && <span className="pt-badge">{discount}% OFF</span>}
+
+                      <button
+                        type="button"
+                        className={`pt-wishlist-btn ${isWishlisted ? 'is-active' : ''}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleWishlist(product.id);
+                        }}
+                        aria-label={
+                          isWishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name}`
+                        }
+                      >
+                        <FiHeart />
+                      </button>
+                    </div>
+
+                    <div className="pt-card-body">
+                      <div className="pt-card-meta">
+                        <span className="pt-card-category">
+                          {product.category}
+                          <span className="pt-meta-origin"> &middot; {product.origin}</span>
+                        </span>
+                        <span className="pt-card-rating">
+                          <FiStar className="pt-star-icon" />
+                          {product.rating.toFixed(1)}
+                        </span>
+                      </div>
+
+                      <h3
+                        className="pt-card-title"
+                        onClick={() => openProductDetail(product, activeVariant)}
+                      >
+                        {product.name}
+                      </h3>
+
+                      <p className="pt-card-desc">{product.description}</p>
+
+                      {/* Gram Size Selector */}
+                      <div className="pt-size-section">
+                        <div className="pt-size-label-row">
+                          <span className="pt-size-label">Pack Size</span>
+                          {/* <span className="pt-servings-hint">~{activeVariant.servings}</span> */}
                         </div>
-                    </SwiperSlide>
-                    ))}
-                </Swiper>
+                        <div className="pt-size-pills" role="group" aria-label="Select pack weight">
+                          {product.variants.map((variant) => (
+                            <button
+                              key={variant.size}
+                              type="button"
+                              className={`pt-size-pill ${
+                                activeVariant.size === variant.size ? 'is-selected' : ''
+                              }`}
+                              onClick={() => handleSizeChange(product.id, variant.size)}
+                            >
+                              {variant.size}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
 
-                {/* Next Button */}
-                <button className="nav-arrow next-arrow" onClick={handleNext} aria-label="Next">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <path d="M9 18l6-6-6-6"></path>
-                    </svg>
-                </button>
+                      {/* Dynamic Pricing Row */}
+                      <div className="pt-price-row">
+                        <span className="pt-price">{formatPrice(activeVariant.price)}</span>
+                        {activeVariant.originalPrice > activeVariant.price && (
+                          <span className="pt-mrp">
+                            {formatPrice(activeVariant.originalPrice)}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Card Actions */}
+                      <div className="pt-card-actions">
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pt-btn pt-btn-primary pt-btn-whatsapp"
+                          aria-label={`Order ${product.name} ${activeVariant.size} on WhatsApp`}
+                        >
+                          <FaWhatsapp />
+                          <span>
+                            Order<span className="pt-wa-desktop"> on WhatsApp</span>
+                          </span>
+                        </a>
+
+                        <button
+                          type="button"
+                          className="pt-btn pt-btn-outline pt-details-btn"
+                          onClick={() => openProductDetail(product, activeVariant)}
+                          aria-label={`View full details for ${product.name}`}
+                          title="View Details"
+                        >
+                          <FiEye />
+                          <span className="pt-details-label">Details</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          className={`pt-btn pt-btn-outline pt-btn-bag-icon ${
+                            isJustAdded ? 'is-added' : ''
+                          }`}
+                          onClick={() => handleQuickAdd(product, activeVariant)}
+                          aria-label={`Add ${product.name} ${activeVariant.size} to bag`}
+                          title="Add to Bag"
+                        >
+                          {isJustAdded ? <FiCheck /> : <FiShoppingBag />}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
-        </div>
+        </ScrollReveal>
 
-        {/* Footer Button */}
+        {/* Home View Footer CTA */}
         {!isPage && (
-          <div className="section-footer">
-            <button
-              className="btn-view-all-footer"
-              onClick={() => {
-                navigate('/Products');
-                window.scrollTo(0, 0);
-              }}
-            >
-              View All Products
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </button>
-          </div>
+          <ScrollReveal delay={60} distance={20}>
+            <div className="pt-section-footer">
+              <button
+                type="button"
+                className="pt-view-all-btn"
+                onClick={() => {
+                  navigate('/products');
+                  window.scrollTo(0, 0);
+                }}
+              >
+                <span>Explore All {TEA_PRODUCTS.length} Teas</span>
+                <FiArrowRight />
+              </button>
+            </div>
+          </ScrollReveal>
         )}
       </div>
 
-      {/* Premium Modal */}
-      {selectedProduct && (
-        <div className="modal-overlay" onClick={() => setSelectedProduct(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedProduct(null)}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M18 6L6 18"></path><path d="M6 6l12 12"></path>
-              </svg>
-            </button>
+      {/* Left Slide-Over Filter Drawer (Products Page Only) */}
+      {isPage &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {isFilterOpen && (
+              <Motion.div
+                className="pt-filter-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setIsFilterOpen(false)}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Filter Products"
+              >
+                <Motion.aside
+                  className="pt-filter-drawer"
+                  initial={{ x: '-100%' }}
+                  animate={{ x: 0 }}
+                  exit={{ x: '-100%' }}
+                  transition={{ type: 'spring', stiffness: 330, damping: 32 }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="pt-fd-header">
+                    <div>
+                      <h3>Filter Products</h3>
+                      <p>Select multiple filters to refine results</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="pt-fd-close"
+                      onClick={() => setIsFilterOpen(false)}
+                      aria-label="Close filters"
+                    >
+                      <FiX />
+                    </button>
+                  </div>
 
-            <div className="modal-header">
-              <div className="modal-tags">
-                <span className="modal-tag">{selectedProduct.tag}</span>
-                <span className="modal-origin">{selectedProduct.origin}</span>
-              </div>
-              <h2>{selectedProduct.name}</h2>
-            </div>
+                  <div className="pt-fd-body">
+                    {/* Search Field inside Filter Drawer */}
+                    <div className="pt-fd-search">
+                      <FiSearch className="pt-fd-search-icon" />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search tea, origin, flavor..."
+                        aria-label="Search teas"
+                      />
+                      {searchQuery && (
+                        <button
+                          type="button"
+                          className="pt-fd-search-clear"
+                          onClick={() => setSearchQuery('')}
+                          aria-label="Clear search"
+                        >
+                          <FiX />
+                        </button>
+                      )}
+                    </div>
 
-            <div className="modal-body">
-              <div className="modal-image-section">
-                <div className="modal-image-wrapper">
-                  <img src={selectedProduct.image} alt={selectedProduct.name} />
-                </div>
-              </div>
+                    {/* Group 1: Tea Categories */}
+                    <div className="pt-fd-group">
+                      <label className="pt-fd-group-head">
+                        <input
+                          type="checkbox"
+                          checked={selectedCategories.length === FILTER_CATEGORIES.length}
+                          onChange={() =>
+                            toggleAllSelection(
+                              setSelectedCategories,
+                              FILTER_CATEGORIES,
+                              selectedCategories
+                            )
+                          }
+                        />
+                        <span className="pt-fd-group-title">TEA CATEGORIES</span>
+                        <span className="pt-fd-group-count">({FILTER_CATEGORIES.length})</span>
+                      </label>
 
-              <div className="modal-details">
-                <div className="detail-section">
-                  <h3>Product Details</h3>
-                  <p className="modal-description">{selectedProduct.longDescription}</p>
-                </div>
-
-                <div className="detail-grid">
-                  <div className="detail-column">
-                    <h4>Product Information</h4>
-                    <div className="product-info-grid">
-                      <div className="info-item">
-                        <span className="info-label">Caffeine Level</span>
-                        <span className="info-value">{selectedProduct.caffeine}</span>
+                      <div className="pt-fd-options">
+                        {FILTER_CATEGORIES.map((category) => {
+                          const count = TEA_PRODUCTS.filter((p) => p.category === category).length;
+                          const checked = selectedCategories.includes(category);
+                          return (
+                            <label
+                              key={category}
+                              className={`pt-fd-option ${checked ? 'is-checked' : ''}`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleSelection(setSelectedCategories, category)}
+                              />
+                              <span className="pt-fd-option-name">{category}</span>
+                              <span className="pt-fd-option-count">({count})</span>
+                            </label>
+                          );
+                        })}
                       </div>
-                      <div className="info-item">
-                        <span className="info-label">Brewing Temperature</span>
-                        <span className="info-value">{selectedProduct.brewingTemp}</span>
-                      </div>
-                      <div className="info-item">
-                        <span className="info-label">Origin</span>
-                        <span className="info-value">{selectedProduct.origin.split('|')[0].trim()}</span>
+                    </div>
+
+                    {/* Group 2: Pack Weight (Grams) */}
+                    <div className="pt-fd-group">
+                      <label className="pt-fd-group-head">
+                        <input
+                          type="checkbox"
+                          checked={selectedPackFilters.length === PACK_SIZE_OPTIONS.length}
+                          onChange={() =>
+                            toggleAllSelection(
+                              setSelectedPackFilters,
+                              PACK_SIZE_OPTIONS,
+                              selectedPackFilters
+                            )
+                          }
+                        />
+                        <span className="pt-fd-group-title">PACK SIZE (GRAMS)</span>
+                        <span className="pt-fd-group-count">({PACK_SIZE_OPTIONS.length})</span>
+                      </label>
+
+                      <div className="pt-fd-options">
+                        {PACK_SIZE_OPTIONS.map((pack) => {
+                          const count = TEA_PRODUCTS.filter((p) =>
+                            p.variants.some((v) => v.size === pack)
+                          ).length;
+                          const checked = selectedPackFilters.includes(pack);
+                          return (
+                            <label
+                              key={pack}
+                              className={`pt-fd-option ${checked ? 'is-checked' : ''}`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleSelection(setSelectedPackFilters, pack)}
+                              />
+                              <span className="pt-fd-option-name">{pack}</span>
+                              <span className="pt-fd-option-count">({count})</span>
+                            </label>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
-                  <div className="detail-column">
-                    <h4>Available Options</h4>
-                    <div className="varieties-grid">
-                      {selectedProduct.packetTypes.map((type, i) => (
-                        <div key={i} className="variety-card">
-                          <span>{type}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
 
-                <div className="product-modal-pricing">
-                  <div className="price-display">
-                    <span className="current-price">{selectedProduct.price}</span>
-                    <span className="original-price">{selectedProduct.originalPrice}</span>
-                    <div className="rating-display">
-                      <span style={{color: '#FFD700'}}>★</span> {selectedProduct.rating}
-                    </div>
+                  <div className="pt-fd-footer">
+                    {activeFilterCount > 0 && (
+                      <button
+                        type="button"
+                        className="pt-fd-reset-btn"
+                        onClick={clearAllFilters}
+                      >
+                        Reset All Filters
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="pt-fd-apply-btn"
+                      onClick={() => setIsFilterOpen(false)}
+                    >
+                      SHOW {filteredProducts.length}{' '}
+                      {filteredProducts.length === 1 ? 'PRODUCT' : 'PRODUCTS'}
+                    </button>
                   </div>
-                </div>
-
-                <div className="modal-actions">
-                  <button className="btn btn-primary" onClick={() => navigate(`/product/${selectedProduct.id}`)}>
-                    View Details
-                  </button>
-                  <button className="btn btn-outline" onClick={() => navigate('/products')}>
-                    View All Products
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+                </Motion.aside>
+              </Motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 };

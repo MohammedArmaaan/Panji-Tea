@@ -2,11 +2,9 @@ import React from 'react';
 import Hero from '../components/Hero';
 import About from '../components/About';
 
-// Ye wahi smart component hai
-import Categories from '../components/Categories'; 
+// Unified Curated Collection & Products Component
 import Products from '../components/Products';
 import Wholesale from '../components/Wholesale';
-import Services from '../components/Services';
 import Testimonials from '../components/Testimonials';
 import Newsletter from '../components/Newsletter';
 
@@ -15,12 +13,8 @@ const Home = () => {
     <div> 
       <Hero />
       <About />
-      
-      {/* Yahan koi prop nahi diya, iska matlab isPage={false} (Slider View) */}
-      <Categories /> 
-      <Products />  {/* Slider View (Automatic) */}
+      <Products />
       <Wholesale />
-      <Services />
       <Testimonials />
       {/* <Newsletter /> */}
     </div>

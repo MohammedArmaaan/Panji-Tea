@@ -1,4 +1,15 @@
 import React, { useState } from 'react';
+import {
+  FiMapPin,
+  FiPhone,
+  FiMail,
+  FiClock,
+  FiArrowUpRight,
+  FiStar,
+} from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
+import ScrollReveal from '../components/ScrollReveal';
+import { BUSINESS_INFO } from '../data/business';
 import './ContactPage.css';
 
 const ContactPage = () => {
@@ -48,7 +59,7 @@ const ContactPage = () => {
         setSubmitMessage('There was an error submitting your form. Please try again.');
         setSubmitStatus('error');
       }
-    } catch (error) {
+    } catch {
       setSubmitMessage('There was an error submitting your form. Please try again.');
       setSubmitStatus('error');
     } finally {
@@ -56,63 +67,137 @@ const ContactPage = () => {
     }
   };
 
+  const waUrl = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+    'Hello Panji Tea! I would like to inquire about tea orders or wholesale pricing.'
+  )}`;
+
   return (
     <div className="panji-theme-page">
       <div className="panji-container">
         
         {/* Title Section (Matches 'Our Story' Heading) */}
-        <section className="page-header">
-          <h1 className="theme-heading">Contact Us</h1>
-          <p className="theme-subtitle">
-            We're here to help. Reach out to us for premium tea inquiries, wholesale partnerships, or just to say hello.
-          </p>
-          <hr className="theme-divider" />
-        </section>
+        <ScrollReveal initialVisible distance={20}>
+          <section className="page-header">
+            <h1 className="theme-heading">Contact {BUSINESS_INFO.legalName}</h1>
+            <p className="theme-subtitle">
+              Visit our flagship depot in Jamalpur, Ahmedabad or message us directly on WhatsApp for retail packs, CTC varieties, and wholesale supply.
+            </p>
+            <hr className="theme-divider" />
+          </section>
+        </ScrollReveal>
 
-        <div className="content-grid">
+        <ScrollReveal delay={60} distance={26}>
+          <div className="content-grid">
           
           {/* Left Column: Contact Details */}
           <div className="contact-info-section">
-            <h2 className="section-title">Get In Touch</h2>
-            <p className="section-desc">
-              Whether you are sipping a single cup at home or serving thousands in your business, we are ready to assist you.
-            </p>
+            <div>
+              <h2 className="section-title">Get In Touch</h2>
+              <p className="section-desc">
+                Whether you are picking up fresh tea packs for your home or sourcing bulk CTC and loose leaf tea for your business in Ahmedabad or pan-India, our team is ready to assist.
+              </p>
+            </div>
 
             <div className="info-cards">
               <div className="info-card">
-                <span className="icon">📍</span>
+                <span className="contact-icon-badge">
+                  <FiMapPin />
+                </span>
                 <div>
-                  <h3>Visit Us</h3>
-                  <p>123 Tea Street<br/>Flavor City, TC 12345</p>
+                  <h3>Visit Our Depot</h3>
+                  <p>
+                    {BUSINESS_INFO.addressLine1}
+                    <br />
+                    {BUSINESS_INFO.addressLine2}
+                    <br />
+                    {BUSINESS_INFO.cityStatePin}
+                  </p>
+                  <a
+                    href={BUSINESS_INFO.mapDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="info-inline-link"
+                  >
+                    <span>Open in Google Maps</span>
+                    <FiArrowUpRight />
+                  </a>
                 </div>
               </div>
 
               <div className="info-card">
-                <span className="icon">📞</span>
+                <span className="contact-icon-badge">
+                  <FiPhone />
+                </span>
                 <div>
-                  <h3>Call Us</h3>
-                  <p>(555) 123-4567<br/>Mon-Fri: 9AM - 6PM</p>
+                  <h3>WhatsApp &amp; Inquiries</h3>
+                  <p>
+                    <a href={`tel:+${BUSINESS_INFO.whatsappNumber}`} className="info-phone-link">
+                      {BUSINESS_INFO.whatsappDisplay}
+                    </a>
+                    <br />
+                    {BUSINESS_INFO.hoursDetailed[0]}
+                    <br />
+                    {BUSINESS_INFO.hoursDetailed[1]}
+                  </p>
                 </div>
               </div>
 
               <div className="info-card">
-                <span className="icon">✉️</span>
+                <span className="contact-icon-badge">
+                  <FiMail />
+                </span>
                 <div>
-                  <h3>Email Us</h3>
-                  <p>info@panjitea.com<br/>wholesale@panjitea.com</p>
+                  <h3>Email &amp; Trade Desk</h3>
+                  <p>
+                    {BUSINESS_INFO.email}
+                    <br />
+                    {BUSINESS_INFO.wholesaleEmail}
+                  </p>
+                  <a
+                    href={BUSINESS_INFO.justdialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="info-inline-link"
+                  >
+                    <FiStar />
+                    <span>
+                      Rated {BUSINESS_INFO.justdialRating} / 5 ({BUSINESS_INFO.justdialReviewCount}{' '}
+                      Reviews) on Justdial
+                    </span>
+                    <FiArrowUpRight />
+                  </a>
                 </div>
               </div>
             </div>
 
-            {/* Stats Row (Matching your bottom footer stats) */}
+            <div className="contact-quick-actions">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-wa-cta"
+              >
+                <FaWhatsapp />
+                <span>Chat on WhatsApp ({BUSINESS_INFO.whatsappDisplay})</span>
+              </a>
+            </div>
+
+            {/* Stats Row */}
             <div className="mini-stats">
               <div className="stat-item">
-                <span className="stat-number">500+</span>
-                <span className="stat-label">Happy Customers</span>
+                <span className="stat-number">{BUSINESS_INFO.justdialRating}★</span>
+                <span className="stat-label">Justdial Rating</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">25+</span>
-                <span className="stat-label">Countries Served</span>
+                <span className="stat-number">380001</span>
+                <span className="stat-label">Jamalpur, Ahmedabad</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-number">
+                  <FiClock style={{ verticalAlign: 'middle', marginRight: '4px' }} />
+                  Daily
+                </span>
+                <span className="stat-label">Open All Week</span>
               </div>
             </div>
           </div>
@@ -184,6 +269,38 @@ const ContactPage = () => {
           </div>
 
         </div>
+        </ScrollReveal>
+
+        {/* Embedded Jamalpur, Ahmedabad Location Map */}
+        <ScrollReveal delay={90} distance={24}>
+          <div className="contact-map-block">
+            <div className="contact-map-head">
+              <div>
+                <span className="contact-map-kicker">STORE LOCATION MAP</span>
+                <h2>Find Us in Jamalpur, Ahmedabad</h2>
+                <p>{BUSINESS_INFO.fullAddress}</p>
+              </div>
+              <a
+                href={BUSINESS_INFO.mapDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-map-btn"
+              >
+                <span>Get Directions</span>
+                <FiArrowUpRight />
+              </a>
+            </div>
+            <div className="contact-map-frame">
+              <iframe
+                src={BUSINESS_INFO.mapEmbedUrl}
+                title="Panji Tea Depo Jamalpur Ahmedabad Map"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </div>
   );
