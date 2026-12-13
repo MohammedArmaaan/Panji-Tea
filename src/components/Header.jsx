@@ -610,7 +610,7 @@ const Header = () => {
                     >
                       <FaWhatsapp /> Order Bag on WhatsApp
                     </a>
-                    <button
+                    {/* <button
                       type="button"
                       className="bag-btn bag-btn-outline"
                       onClick={() => {
@@ -619,7 +619,7 @@ const Header = () => {
                       }}
                     >
                       Confirm Order Request
-                    </button>
+                    </button> */}
                   </div>
                 </div>
               )}
