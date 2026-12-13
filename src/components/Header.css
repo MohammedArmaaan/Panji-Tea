@@ -633,8 +633,9 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 3px 1px;
+    padding: 3px 2px;
     border: none;
+    border-radius: 0;
     background: transparent;
     color: #7c8982;
     font-family: 'Poppins', sans-serif;
@@ -644,6 +645,17 @@
     cursor: pointer;
     white-space: nowrap;
     transition: color 0.2s ease;
+  }
+
+  .mb-bar-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 1px;
+    background: rgba(1, 98, 50, 0.18);
+    pointer-events: none;
   }
 
   .mb-bar-item:hover {

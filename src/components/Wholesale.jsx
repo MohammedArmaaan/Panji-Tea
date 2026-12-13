@@ -30,7 +30,7 @@ const VOLUME_LABELS = {
   '50-100': '50–100 packets/month'
 };
 
-const Wholesale = () => {
+const Wholesale = ({ isPage = false }) => {
   const formSectionRef = useRef(null);
 
   const [formData, setFormData] = useState({
@@ -302,18 +302,20 @@ const Wholesale = () => {
           </div>
         </ScrollReveal>
 
-        {/* Mobile Quick Wholesale CTA (Hidden on Desktop; Pricing Tiers & Form hidden on Mobile) */}
-        <div className="pw-mobile-cta-wrap">
-          <a
-            href={wholesaleWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pw-btn pw-btn-primary pw-mobile-cta-btn"
-          >
-            <FaWhatsapp />
-            <span>Inquire Wholesale on WhatsApp</span>
-          </a>
-        </div>
+        {/* Mobile Quick Wholesale CTA (Home Mobile Only, where Form is hidden) */}
+        {!isPage && (
+          <div className="pw-mobile-cta-wrap">
+            <a
+              href={wholesaleWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pw-btn pw-btn-primary pw-mobile-cta-btn"
+            >
+              <FaWhatsapp />
+              <span>Inquire Wholesale on WhatsApp</span>
+            </a>
+          </div>
+        )}
 
         {/* Pricing Tiers (Desktop / Tablet View Only) */}
         <ScrollReveal distance={28} className="pw-desktop-only">
@@ -362,8 +364,8 @@ const Wholesale = () => {
           </div>
         </ScrollReveal>
 
-        {/* Structured B2B Inquiry Panel (Desktop / Tablet View Only) */}
-        <ScrollReveal distance={28} className="pw-desktop-only">
+        {/* Structured B2B Inquiry Panel (Mobile-visible on separate /wholesale page only) */}
+        <ScrollReveal distance={28} className={isPage ? '' : 'pw-desktop-only'}>
           <div ref={formSectionRef} className="pw-inquiry-panel">
           <aside className="pw-inquiry-aside">
             <span className="pw-aside-eyebrow">Direct B2B Desk</span>

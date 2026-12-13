@@ -6,7 +6,7 @@ const WholesalePage = () => {
     <div className="page-container">
       <div className="container">
         {/* <h1>Wholesale</h1> */}
-        <Wholesale />
+        <Wholesale isPage={true} />
         {/* Add more detailed content here */}
         {/* <div className="detailed-content">
           <h2>Bulk Orders</h2>

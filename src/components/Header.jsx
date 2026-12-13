@@ -47,7 +47,6 @@ const Header = () => {
     addToCart,
     updateCartQty,
     removeFromCart,
-    clearCart,
     toggleWishlist,
     cartItemCount,
     cartSubtotal,

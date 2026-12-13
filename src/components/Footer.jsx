@@ -210,7 +210,7 @@ const Footer = () => {
           <p className="pf-credit">
             Designed &amp; Developed by{' '}
             <a
-              href="https://portfolio-two-orpin-iduwz1b5z1.vercel.app/"
+              href="https://mohammed-armaan-dhakkanji.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
             >
