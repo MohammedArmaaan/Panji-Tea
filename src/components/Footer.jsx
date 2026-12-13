@@ -149,14 +149,6 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-
-            <Link to="/return-policy" className="pf-strict-note">
-              <FiShield className="pf-strict-ico" />
-              <span>
-                Strict No-Return Policy: Accepted only if product is expired or
-                damaged.
-              </span>
-            </Link>
           </Motion.div>
 
           {/* Column 4: Store Location Map */}
@@ -167,7 +159,9 @@ const Footer = () => {
                 <iframe
                   src={mapEmbedUrl}
                   title="Panji Tea Location Map"
-                  loading="lazy"
+                  width="100%"
+                  height="100%"
+                  loading="eager"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
                 />
@@ -193,6 +187,15 @@ const Footer = () => {
             </div>
           </Motion.div>
         </Motion.div>
+
+        {/* Full-Width Strict Policy Strip */}
+        <Link to="/return-policy" className="pf-strict-note">
+          <FiShield className="pf-strict-ico" />
+          <span>
+            Strict No-Return Policy: Returns or replacements are accepted ONLY if
+             expired or physically damaged within 48 hours.
+          </span>
+        </Link>
 
         {/* Bottom Copyright & Developer Credit Bar */}
         <Motion.div

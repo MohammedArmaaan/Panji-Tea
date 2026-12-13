@@ -294,7 +294,9 @@ const ContactPage = () => {
               <iframe
                 src={BUSINESS_INFO.mapEmbedUrl}
                 title="Panji Tea Depo Jamalpur Ahmedabad Map"
-                loading="lazy"
+                width="100%"
+                height="100%"
+                loading="eager"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />

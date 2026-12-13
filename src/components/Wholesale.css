@@ -70,10 +70,10 @@
    ========================================================================== */
 .pw-overview-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 48px;
   align-items: center;
-  margin-bottom: 72px;
+  margin-bottom: 34px;
 }
 
 .pw-overview-copy h3 {
@@ -87,7 +87,7 @@
   font-size: 0.97rem;
   color: #46554c;
   line-height: 1.78;
-  margin: 0 0 28px;
+  margin: 0;
 }
 
 .pw-stats-row {
@@ -96,7 +96,8 @@
   background-color: #ffffff;
   border: 1px solid #e2e8e4;
   border-radius: 16px;
-  padding: 20px 8px;
+  padding: 24px 12px;
+  margin: 0 0 64px;
   box-shadow: 0 8px 24px rgba(1, 98, 50, 0.05);
 }
 
@@ -131,16 +132,17 @@
 .pw-overview-media {
   border-radius: 20px;
   overflow: hidden;
-  height: 360px;
-  background-color: #e6ece8;
-  border: 1px solid rgba(1, 98, 50, 0.14);
-  box-shadow: 0 18px 42px rgba(1, 98, 50, 0.12);
+  height: 310px;
+  padding: 16px;
+  background: linear-gradient(155deg, #ffffff 0%, #fcf6e8 100%);
+  border: 1px solid rgba(1, 98, 50, 0.16);
+  box-shadow: 0 18px 42px rgba(1, 98, 50, 0.11);
 }
 
 .pw-overview-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -651,78 +653,98 @@
     padding: 36px 0 44px;
   }
 
+  .page-container .pw-wholesale {
+    padding: 18px 12px 28px;
+    border-radius: 14px;
+  }
+
   .pw-container {
     padding: 0 12px;
+  }
+
+  .pw-header {
+    margin-bottom: 18px;
   }
 
   .pw-eyebrow {
     font-size: 0.6rem;
     padding: 4px 10px;
+    margin-bottom: 8px;
   }
 
   .pw-title {
-    font-size: 1.45rem;
+    font-size: 1.38rem;
+    margin-bottom: 6px;
   }
 
   .pw-subtitle {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     line-height: 1.48;
   }
 
   .pw-overview-grid {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.22fr 0.78fr;
     gap: 10px;
     align-items: center;
-    margin-bottom: 32px;
+    margin-bottom: 14px;
   }
 
   .pw-overview-copy h3 {
-    font-size: 1.12rem;
+    font-size: 1.05rem;
+    line-height: 1.24;
     margin-bottom: 6px;
   }
 
   .pw-overview-copy p {
-    font-size: 0.66rem;
+    font-size: 0.68rem;
     line-height: 1.48;
-    margin-bottom: 10px;
+    margin-bottom: 0;
+  }
+
+  .pw-subhead {
+    margin-bottom: 16px;
   }
 
   .pw-subhead h3 {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
+    margin-bottom: 4px;
   }
 
   .pw-subhead p {
-    font-size: 0.76rem;
-    line-height: 1.52;
+    font-size: 0.73rem;
+    line-height: 1.48;
   }
 
   .pw-overview-media {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
-    max-height: 175px;
+    aspect-ratio: 1 / 1;
+    max-height: 142px;
+    padding: 8px;
     border-radius: 12px;
   }
 
   .pw-stats-row {
     grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    padding: 8px 4px;
-    border-radius: 10px;
+    gap: 4px;
+    padding: 11px 6px;
+    margin: 0 0 26px;
+    border-radius: 12px;
   }
 
   .pw-stat {
-    padding: 2px 3px;
+    padding: 2px 4px;
   }
 
   .pw-stat-num {
-    font-size: 0.94rem;
-    margin-bottom: 1px;
+    font-size: 1.05rem;
+    margin-bottom: 2px;
   }
 
   .pw-stat-label {
-    font-size: 0.45rem;
+    font-size: 0.5rem;
     letter-spacing: 0.02em;
+    line-height: 1.2;
   }
 
   .pw-subblock {

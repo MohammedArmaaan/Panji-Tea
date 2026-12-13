@@ -250,29 +250,29 @@ const Wholesale = () => {
                 50 tea varieties available in convenient packet formats, we make it easy to stock and
                 serve exceptional tea products.
               </p>
-
-              <div className="pw-stats-row">
-                <div className="pw-stat">
-                  <span className="pw-stat-num">50+</span>
-                  <span className="pw-stat-label">Tea Varieties</span>
-                </div>
-                <div className="pw-stat">
-                  <span className="pw-stat-num">25+</span>
-                  <span className="pw-stat-label">Countries Served</span>
-                </div>
-                <div className="pw-stat">
-                  <span className="pw-stat-num">99.5%</span>
-                  <span className="pw-stat-label">On-Time Delivery</span>
-                </div>
-              </div>
             </div>
 
             <div className="pw-overview-media">
               <img
-                src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
-                alt="Bulk tea packaging"
+                src="/images/panji-tea-front.jpg"
+                alt="Panji Savera Tea Bulk Packaging"
                 loading="lazy"
               />
+            </div>
+          </div>
+
+          <div className="pw-stats-row">
+            <div className="pw-stat">
+              <span className="pw-stat-num">50+</span>
+              <span className="pw-stat-label">Tea Varieties</span>
+            </div>
+            <div className="pw-stat">
+              <span className="pw-stat-num">25+</span>
+              <span className="pw-stat-label">Countries Served</span>
+            </div>
+            <div className="pw-stat">
+              <span className="pw-stat-num">99.5%</span>
+              <span className="pw-stat-label">On-Time Delivery</span>
             </div>
           </div>
         </ScrollReveal>
