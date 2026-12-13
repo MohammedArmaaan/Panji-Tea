@@ -6,8 +6,27 @@ const About = () => {
   const stats = [
     { number: '4.8★', label: 'Justdial Rating' },
     { number: '50+', label: 'Tea & CTC Varieties' },
-    { number: '380001', label: 'Jamalpur, Ahmedabad' },
+    { number: '10+', label: 'Years Experience' },
     { number: '500+', label: 'Retail & Bulk Buyers' }
+  ];
+
+  const storyImages = [
+    {
+      src: '/images/panji-tea-frontside.png',
+      alt: 'Panji Savera Tea Premium Blend Front Pack',
+      featured: true,
+      fit: 'contain'
+    },
+    {
+      src: '/images/panji-tea-middle.jpg',
+      alt: 'Panji Savera Tea Emblem',
+      fit: 'cover'
+    },
+    {
+      src: '/images/panji-tea-backside.png',
+      alt: 'Panji Savera Tea Pack Information Back View',
+      fit: 'contain'
+    }
   ];
 
   return (
@@ -38,12 +57,17 @@ const About = () => {
             </div>
 
             <div className="pa-story-media">
-              <div className="pa-story-frame">
-                <img
-                  src="https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                  alt="Tea plantation"
-                  loading="lazy"
-                />
+              <div className="pa-story-gallery">
+                {storyImages.map((img, idx) => (
+                  <div
+                    key={idx}
+                    className={`pa-story-frame ${
+                      img.featured ? 'pa-story-frame--featured' : ''
+                    } ${img.fit === 'contain' ? 'pa-story-frame--pack' : ''}`}
+                  >
+                    <img src={img.src} alt={img.alt} loading="lazy" />
+                  </div>
+                ))}
               </div>
             </div>
           </div>

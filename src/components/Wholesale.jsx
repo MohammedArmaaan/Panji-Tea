@@ -302,8 +302,21 @@ const Wholesale = () => {
           </div>
         </ScrollReveal>
 
-        {/* Pricing Tiers */}
-        <ScrollReveal distance={28}>
+        {/* Mobile Quick Wholesale CTA (Hidden on Desktop; Pricing Tiers & Form hidden on Mobile) */}
+        <div className="pw-mobile-cta-wrap">
+          <a
+            href={wholesaleWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pw-btn pw-btn-primary pw-mobile-cta-btn"
+          >
+            <FaWhatsapp />
+            <span>Inquire Wholesale on WhatsApp</span>
+          </a>
+        </div>
+
+        {/* Pricing Tiers (Desktop / Tablet View Only) */}
+        <ScrollReveal distance={28} className="pw-desktop-only">
           <div className="pw-subblock">
             <div className="pw-subhead">
               <h3>Pricing Tiers</h3>
@@ -349,8 +362,8 @@ const Wholesale = () => {
           </div>
         </ScrollReveal>
 
-        {/* Structured B2B Inquiry Panel */}
-        <ScrollReveal distance={28}>
+        {/* Structured B2B Inquiry Panel (Desktop / Tablet View Only) */}
+        <ScrollReveal distance={28} className="pw-desktop-only">
           <div ref={formSectionRef} className="pw-inquiry-panel">
           <aside className="pw-inquiry-aside">
             <span className="pw-aside-eyebrow">Direct B2B Desk</span>

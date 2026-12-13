@@ -277,11 +277,13 @@
 .pt-testi-nav {
   width: 44px;
   height: 44px;
+  padding: 0;
   border-radius: 50%;
-  border: 1px solid #d5e2da;
-  background: #ffffff;
+  border: 1.5px solid #016232;
+  background-color: #ffffff;
   color: #016232;
   font-size: 1.15rem;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -290,8 +292,17 @@
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
+.pt-testi-nav svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  display: block;
+  flex-shrink: 0;
+}
+
 .pt-testi-nav:hover {
-  background: #016232;
+  background-color: #016232;
   border-color: #016232;
   color: #ffffff;
   transform: translateY(-2px);
@@ -300,40 +311,63 @@
 /* Responsive */
 @media (max-width: 768px) {
   .pt-testi-section {
-    padding: 48px 0 54px;
+    padding: 36px 0 42px;
   }
 
   .pt-testi-container {
-    padding: 0 16px;
+    padding: 0 12px;
+  }
+
+  .pt-testi-header {
+    margin-bottom: 1.4rem;
   }
 
   .pt-testi-header h2 {
-    font-size: 1.85rem;
+    font-size: 1.5rem;
   }
 
   .pt-testi-subtitle {
-    font-size: 0.86rem;
+    font-size: 0.76rem;
+    margin-bottom: 1rem;
   }
 
   .pt-testi-badges-row {
-    gap: 0.55rem;
+    gap: 0.45rem;
   }
 
   .pt-testi-rating-pill {
-    flex: 1 1 155px;
-    padding: 0.48rem 0.75rem;
+    flex: 1 1 140px;
+    padding: 0.42rem 0.65rem;
   }
 
   .pt-testi-jd-btn {
     width: 100%;
+    font-size: 0.76rem;
+    padding: 0.5rem 0.85rem;
   }
 
   .pt-testi-card {
-    min-height: 256px;
-    padding: 1.25rem 1.15rem;
+    min-height: 215px;
+    padding: 1rem 0.95rem;
+    gap: 0.75rem;
   }
 
   .pt-testi-quote-text {
-    font-size: 0.85rem;
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .pt-testi-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.82rem;
+  }
+
+  .pt-testi-author h4 {
+    font-size: 0.82rem;
+  }
+
+  .pt-testi-loc {
+    font-size: 0.68rem;
   }
 }

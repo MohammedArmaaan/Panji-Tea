@@ -378,27 +378,37 @@
 
 @media (max-width: 640px) {
   .abp-container {
-    padding: 0 14px;
+    padding: 0 12px;
   }
 
   .abp-hero {
-    padding: 90px 0 32px;
+    padding: 82px 0 26px;
   }
 
   .abp-title {
-    font-size: 1.85rem;
+    font-size: 1.48rem;
   }
 
   .abp-lead {
-    font-size: 0.85rem;
+    font-size: 0.76rem;
+    line-height: 1.52;
+  }
+
+  .abp-btn {
+    padding: 8px 14px;
+    font-size: 0.74rem;
   }
 
   .abp-section {
-    padding: 46px 0;
+    padding: 36px 0;
   }
 
   .abp-sec-head h2 {
-    font-size: 1.65rem;
+    font-size: 1.38rem;
+  }
+
+  .abp-sec-head p {
+    font-size: 0.76rem;
   }
 
   .abp-craft-grid {
@@ -407,28 +417,96 @@
   }
 
   .abp-craft-card {
-    padding: 14px 12px;
+    padding: 12px 10px;
   }
 
   .abp-craft-card h3 {
-    font-size: 0.94rem;
+    font-size: 0.86rem;
   }
 
   .abp-craft-card p {
-    font-size: 0.72rem;
-    line-height: 1.44;
+    font-size: 0.68rem;
+    line-height: 1.42;
   }
 
-  .abp-regions-grid,
+  .abp-regions-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .abp-region-card:nth-child(3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: stretch;
+  }
+
+  .abp-region-card:nth-child(3) .abp-region-media {
+    height: 100%;
+    min-height: 98px;
+  }
+
+  .abp-region-media {
+    height: 98px;
+  }
+
+  .abp-region-tag {
+    top: 8px;
+    left: 8px;
+    font-size: 0.54rem;
+    padding: 3px 7px;
+  }
+
+  .abp-region-body {
+    padding: 11px 10px;
+  }
+
+  .abp-region-body h3 {
+    font-size: 0.88rem;
+    margin-bottom: 4px;
+  }
+
+  .abp-region-body p {
+    font-size: 0.68rem;
+    line-height: 1.42;
+  }
+
   .abp-commit-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .abp-commit-card {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .abp-commit-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+
+  .abp-commit-card h3 {
+    font-size: 0.84rem;
+  }
+
+  .abp-commit-card p {
+    font-size: 0.67rem;
+    line-height: 1.42;
   }
 
   .abp-cta-banner {
-    padding: 24px 18px;
+    padding: 20px 16px;
   }
 
   .abp-cta-banner h3 {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
+  }
+
+  .abp-cta-banner p {
+    font-size: 0.76rem;
   }
 }

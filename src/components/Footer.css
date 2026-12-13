@@ -372,12 +372,39 @@ a.pf-contact-row:hover {
 
 @media (max-width: 768px) {
   .pf-inner {
-    padding: 2.75rem 1rem 6.5rem;
+    padding: 2.5rem 1rem 6.5rem;
   }
 
   .pf-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.85rem;
+  }
+
+  .pf-col-brand,
+  .pf-col-map {
+    grid-column: 1 / -1;
+  }
+
+  .pf-col-title {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.42rem;
+  }
+
+  .pf-nav-list {
+    gap: 0.42rem;
+  }
+
+  .pf-nav-link {
+    font-size: 0.78rem;
+    gap: 0.25rem;
+  }
+
+  .pf-strict-note {
+    margin-top: 0.85rem;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.66rem;
+    line-height: 1.38;
   }
 
   .pf-bottom {
